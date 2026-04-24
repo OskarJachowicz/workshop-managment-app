@@ -1,0 +1,256 @@
+.about {
+    margin-bottom: 50px;
+    margin-top: 30px;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 0;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    &__header {
+        text-align: center;
+        margin-bottom: 20px;
+
+        h1 {
+            font-family: "Outfit", sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 15px 0;
+            position: relative;
+
+            &::after {
+                content: '';
+                display: block;
+                width: 80px;
+                height: 4px;
+                background: linear-gradient(90deg, #d70909, #ff4444);
+                margin: 15px auto 0;
+                border-radius: 2px;
+            }
+        }
+    }
+
+    h1 {
+        font-family: "Outfit", "sans-serif";
+        color: black;
+        width: 100%;
+        max-width: 100%;
+        font-size: 3em;
+        text-align: center;
+        margin-bottom: -20px;
+        padding: 0 15px;
+    }
+
+    .about-intro {
+        font-family: "Outfit";
+        color: rgb(0, 0, 0);
+        text-decoration: none;
+        font-size: 1.7em;
+        text-align: center;
+        padding: 30px 20px;
+        width: 100%;
+        max-width: 100%;
+        line-height: 1.5;
+        margin: 0 auto;
+    }
+
+    .car-images {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin: 20px 0;
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .about-items {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        align-items: stretch;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 20px;
+
+        .about-item {
+            flex: 1 1 300px;
+            max-width: 380px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 4px solid transparent;
+
+            &:hover {
+                box-shadow: 0 15px 40px rgba(230, 57, 70, 0.15);
+                border-bottom-color: #e63946;
+            }
+
+            .icon-box {
+                width: 70px;
+                height: 70px;
+                background-color: #fff0f1;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 25px auto;
+
+                svg {
+                    width: 35px;
+                    height: 35px;
+                    fill: #e63946;
+                }
+            }
+
+            h2 {
+                font-family: "Outfit", sans-serif;
+                color: #222;
+                background-color: transparent;
+                box-shadow: none;
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 15px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                padding: 0;
+            }
+
+            p {
+                font-family: "Outfit", sans-serif;
+                color: #666;
+                font-size: 1rem;
+                line-height: 1.6;
+                margin: 0;
+            }
+        }
+    }
+
+    // Responsywność na tablety
+    @media (max-width: 1024px) {
+        h1 {
+            font-size: 2.5em;
+        }
+
+        .about-intro {
+            font-size: 1.4em;
+            padding: 25px 30px;
+        }
+
+        .about-items {
+            gap: 20px;
+
+            .about-item {
+                flex: 1 1 280px;
+                padding: 30px 25px;
+            }
+        }
+    }
+
+    // Responsywność na mobile
+    @media (max-width: 768px) {
+        margin-top: 20px;
+        margin-bottom: 30px;
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: -10px;
+        }
+
+        .about-intro {
+            font-size: 1.1em;
+            padding: 20px 15px;
+
+            br {
+                display: none;
+            }
+        }
+
+        .about-items {
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 0 15px;
+
+            .about-item {
+                width: 100%;
+                max-width: 100%;
+                margin-bottom: 0;
+                padding: 25px 20px;
+
+                .icon-box {
+                    width: 60px;
+                    height: 60px;
+                    margin-bottom: 20px;
+
+                    svg {
+                        width: 30px;
+                        height: 30px;
+                    }
+                }
+
+                h2 {
+                    font-size: 1.1rem;
+                    margin-bottom: 12px;
+                }
+
+                p {
+                    font-size: 0.95rem;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        margin-top: 15px;
+        margin-bottom: 25px;
+
+        h1 {
+            font-size: 1.7em;
+        }
+
+        .about-intro {
+            font-size: 1em;
+            padding: 15px 10px;
+        }
+
+        .about-items {
+            padding: 0 10px;
+
+            .about-item {
+                padding: 20px 15px;
+
+                .icon-box {
+                    width: 50px;
+                    height: 50px;
+                    margin-bottom: 15px;
+
+                    svg {
+                        width: 25px;
+                        height: 25px;
+                    }
+                }
+
+                h2 {
+                    font-size: 1rem;
+                }
+
+                p {
+                    font-size: 0.9rem;
+                }
+            }
+        }
+    }
+}

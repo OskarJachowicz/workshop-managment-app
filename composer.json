@@ -1,0 +1,8 @@
+{
+    "name": "251154/zarzadzanie_warsztatem",
+    "description": "Strona warsztatu manthey",
+    "type": "project",
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

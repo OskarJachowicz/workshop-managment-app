@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Outfit";
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: black;
+  background-color: #f3f2f2;
+}
+
+.logout-container {
+  width: 100%;
+  margin: 40px 15px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 50px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeInSlideDown 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.logout-heading {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.logout-message {
+  font-size: 16px;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  color: #666;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px 12px;
+  background: #d32f2f;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 15px;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+  transition: left 0.6s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(90deg, #d32f2f, rgb(215.4523809524, 68.0476190476, 68.0476190476), #d32f2f);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+}
+.btn-primary:hover::before {
+  left: 100%;
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.link-secondary {
+  font-size: 14.5px;
+  text-align: center;
+  color: #666;
+  text-decoration: none;
+  display: block;
+}
+.link-secondary a {
+  color: #d32f2f;
+  text-decoration: none;
+}
+.link-secondary a:hover {
+  color: black;
+}
+
+@keyframes fadeInSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}/*# sourceMappingURL=logout-screen.css.map */

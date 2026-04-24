@@ -1,0 +1,146 @@
+// ===========================================
+// ZMIENNE GLOBALNE - System Zarządzania Warsztatem
+// ===========================================
+
+// --- KOLORY GŁÓWNE ---
+$primary-red: #d32f2f; // Główny czerwony (przyciski, akcenty)
+$primary-red-light: #ff5252; // Jasny czerwony (hover, gradienty)
+$primary-red-dark: #b71c1c; // Ciemny czerwony (hover, gradienty)
+
+$primary-dark: #1a1a1a; // Ciemny tekst, nagłówki
+$secondary-dark: #141414; // Bardzo ciemny (footer)
+
+// --- ALIASY KOLORÓW (dla kompatybilności) ---
+$manthey-red: $primary-red; // Alias dla reservation.scss
+$color-primary-red: $primary-red; // Alias dla contact-page.scss
+
+// --- KOLORY TŁA ---
+$bg-light: #f5f7fb; // Jasne tło paneli admin
+$bg-gray: #f4f4f4; // Tło strony (formularze)
+$bg-white: #ffffff; // Białe tło
+$white: #fffbfb;
+$background-color: #f3f2f2; // Tło strony (logout, formularze)
+
+// Aliasy kolorów tła
+$manthey-bg-gray: $bg-gray; // Alias dla reservation.scss
+$color-bg-body: $bg-gray; // Alias dla contact-page.scss
+$color-bg-card: $bg-white; // Alias dla contact-page.scss
+$color-bg-input: #f0f0f0; // Tło inputów (contact-page.scss)
+$manthey-input-gray: #f0f0f0; // Tło inputów (reservation.scss)
+
+// --- KOLORY TEKSTU ---
+$text-main: #333333; // Główny tekst
+$text-dark: #1a1a1a; // Ciemny tekst
+$text-muted: #888888; // Wyciszony tekst
+$text-placeholder: #858585; // Placeholder w inputach
+$text-white: #ffffff; // Biały tekst
+
+// Aliasy kolorów tekstu
+$color-text-dark: $text-dark; // Alias dla contact-page.scss
+$color-text-placeholder: $text-placeholder; // Alias dla contact-page.scss
+
+// --- KOLORY OBRAMOWAŃ ---
+$border-color: #e0e0e0; // Standardowa ramka
+$border-light: #f0f0f0; // Jasna ramka
+
+// --- KOLORY STATUSÓW ---
+$status-pending: #ff9800; // Oczekujące (pomarańczowy)
+$status-confirmed: #4caf50; // Potwierdzone (zielony)
+$status-completed: #2196f3; // Zakończone (niebieski)
+$status-canceled: #9e9e9e; // Anulowane (szary)
+
+// --- KOLORY ALERTÓW ---
+$alert-success-bg: #e8f5e9;
+$alert-success-text: #2e7d32;
+$alert-success-border: #a5d6a7;
+
+$alert-error-bg: #ffebee;
+$alert-error-text: #c62828;
+$alert-error-border: #ef9a9a;
+
+$alert-warning-bg: #fff7ed;
+$alert-warning-text: #c2410c;
+
+// --- CIENIE ---
+$shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+$shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.06);
+$shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.1);
+$shadow-card: 0 25px 50px rgba(0, 0, 0, 0.08), 0 10px 20px rgba(0, 0, 0, 0.04);
+$shadow-btn: 0 4px 15px rgba($primary-red, 0.3);
+$box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); // Cień formularzy (logout-screen.scss)
+
+// Aliasy cieni
+$card-shadow: $shadow-card; // Alias dla reservation.scss
+
+// --- ZAOKRĄGLENIA ---
+$radius-sm: 4px; // Małe elementy
+$radius-btn: 8px; // Przyciski, inputy
+$radius-input: 10px; // Inputy
+$radius-card: 16px; // Karty
+$radius-lg: 20px; // Duże karty
+$radius-xl: 24px; // Główne kontenery
+$radius-pill: 30px; // Pill-shaped (badge, tagi)
+$radius-circle: 50%; // Okrągłe elementy
+
+// Aliasy zaokrągleń
+$border-radius-main: $radius-xl; // Alias dla reservation.scss
+$border-radius-input: $radius-input; // Alias dla reservation.scss
+$border-radius-card: $radius-card; // Alias dla contact-page.scss
+$border-radius-pill: $radius-pill; // Alias dla contact-page.scss
+
+// --- TYPOGRAFIA ---
+$font-family: 'Outfit';
+$font-family-base: 'Outfit', sans-serif;
+$font-family-mono: 'Roboto Mono', 'Courier New', monospace;
+
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 2rem; // 32px
+$font-size-3xl: 2.5rem; // 40px
+$font-size-4xl: 3rem; // 48px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// --- ROZMIARY ---
+$sidebar-width: 260px;
+$max-width-container: 1200px;
+$max-width-form: 450px;
+
+// --- SPACING ---
+$spacing-xs: 5px;
+$spacing-sm: 10px;
+$spacing-md: 15px;
+$spacing-lg: 20px;
+$spacing-xl: 30px;
+$spacing-2xl: 40px;
+$spacing-3xl: 60px;
+
+// --- PRZEJŚCIA ---
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.4s ease;
+$transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+// --- BREAKPOINTY ---
+$breakpoint-xs: 480px;
+$breakpoint-sm: 600px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1200px;
+
+// --- Z-INDEX ---
+$z-dropdown: 100;
+$z-sticky: 500;
+$z-fixed: 1000;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;

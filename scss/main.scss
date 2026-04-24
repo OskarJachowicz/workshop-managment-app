@@ -1,0 +1,31 @@
+@import 'sass_components/variables';
+@import 'sass_components/header.scss';
+@import 'sass_components/footer.scss';
+@import 'sass_components/slider.scss';
+@import 'sass_components/about.scss';
+@import 'sass_components/services.scss';
+@import 'sass_components/map.scss';
+@import 'sass_components/logo_slider.scss';
+@import 'sass_components/contact.scss';
+@import 'sass_components/scroll-animations.scss';
+@import 'sass_components/pending-reservation.scss';
+
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.main-content {
+    overflow-x: hidden;
+}

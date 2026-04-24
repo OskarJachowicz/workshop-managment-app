@@ -1,0 +1,458 @@
+@import 'sass_components/variables';
+@import 'sass_components/header.scss';
+@import 'sass_components/footer.scss';
+@import 'sass_components/pending-reservation.scss';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-family-base;
+    background: linear-gradient(135deg, $manthey-bg-gray 0%, darken($manthey-bg-gray, 3%) 100%);
+    color: $text-dark;
+    min-height: 100vh;
+}
+
+// --- Główny layout ---
+.main-content {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 20px;
+    position: relative;
+
+    // Dekoracyjne elementy w tle
+    &::before {
+        content: '';
+        position: absolute;
+        top: 15%;
+        left: 3%;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba($manthey-red, 0.04) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 10%;
+        right: 5%;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(circle, rgba($manthey-red, 0.03) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+    }
+}
+
+// --- Biała Karta Rezerwacji ---
+.booking-card {
+    background-color: $text-white;
+    width: 100%;
+    max-width: 1100px;
+    border-radius: $border-radius-main;
+    box-shadow: $card-shadow;
+    padding: 40px 55px;
+    margin: 40px 0;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    animation: fadeInUp 0.6s ease-out;
+
+    // Dekoracyjna linia na górze karty
+
+    @media (max-width: 768px) {
+        padding: 35px 25px;
+        border-radius: 20px;
+
+        &::before {
+            left: 25px;
+            width: 80px;
+        }
+    }
+}
+
+// --- Animacja wejścia ---
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// --- Tytuł główny ---
+.main-title {
+    color: $text-dark;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-top: 10px;
+    margin-bottom: 45px;
+    text-align: center;
+    background: linear-gradient(135deg, $text-dark 0%, lighten($text-dark, 25%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+
+
+    @media (min-width: 769px) {
+        text-align: left;
+    }
+
+    @media (max-width: 600px) {
+        font-size: 2rem;
+    }
+}
+
+// --- Grid Layout (Podział na 2 kolumny) ---
+.booking-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr; // Domyślnie jedna kolumna (mobile first)
+    gap: 50px;
+    margin-bottom: 40px;
+
+    @media (min-width: 900px) {
+        // Na desktopie dwie kolumny: lewa węższa, prawa szersza
+        grid-template-columns: 350px 1fr;
+        align-items: start;
+    }
+}
+
+// --- Style wspólne dla kolumn ---
+.column-title {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: $text-dark;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba($manthey-input-gray, 0.8);
+    position: relative;
+
+    // Czerwona linia akcentu
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 50px;
+        height: 2px;
+        background: $manthey-red;
+    }
+
+    .icon {
+        color: $manthey-red;
+        margin-right: 14px;
+        width: 26px;
+        height: 26px;
+        padding: 5px;
+        background: rgba($manthey-red, 0.1);
+        border-radius: 8px;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+}
+
+// --- Style Inputów (Manthey Style) ---
+.manthey-input {
+    width: 100%;
+    background-color: $manthey-input-gray;
+    border: 2px solid transparent;
+    border-radius: $border-radius-input;
+    padding: 16px 22px;
+    font-size: 1rem;
+    color: $text-dark;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+
+    &::placeholder {
+        color: #888;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    &:focus {
+        outline: none;
+        background-color: $text-white;
+        border-color: $manthey-red;
+        box-shadow:
+            0 0 0 4px rgba($manthey-red, 0.1),
+            0 4px 12px rgba(0, 0, 0, 0.05);
+
+        &::placeholder {
+            opacity: 0.5;
+            transform: translateX(5px);
+        }
+    }
+
+    &:hover:not(:focus) {
+        background-color: darken($manthey-input-gray, 2%);
+        border-color: rgba($manthey-red, 0.15);
+    }
+
+    &.textarea-input {
+        resize: vertical;
+        min-height: 130px;
+        line-height: 1.6;
+    }
+}
+
+
+// ===== LEWA KOLUMNA (Date & Slots) =====
+
+.date-input-wrapper {
+    margin-bottom: 25px;
+
+    // Mały hack, żeby input type="date" wyglądał ładnie
+    .date-input {
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+
+        // Dostosowanie ikony kalendarza w przeglądarkach
+        &::-webkit-calendar-picker-indicator {
+            color: $manthey-red;
+            opacity: 0.6;
+            cursor: pointer;
+            padding: 5px;
+        }
+    }
+}
+
+.time-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    @media (max-width: 400px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .slot-btn {
+        background-color: $text-white;
+        border: 2px solid $manthey-input-gray;
+        border-radius: $border-radius-input;
+        padding: 14px 8px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: $text-dark;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba($manthey-red, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+        }
+
+        &:hover {
+            border-color: $manthey-red;
+            color: $manthey-red;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            &::before {
+                width: 150%;
+                height: 150%;
+            }
+        }
+
+        // Stan wybranego przycisku (czerwone tło)
+        &.selected {
+            background: linear-gradient(135deg, $manthey-red 0%, darken($manthey-red, 8%) 100%);
+            border-color: $manthey-red;
+            color: $text-white;
+            box-shadow: 0 6px 20px rgba($manthey-red, 0.35);
+            transform: translateY(-2px);
+
+            &::before {
+                display: none;
+            }
+        }
+
+        // Stan niedostępny
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+
+            &:hover {
+                transform: none;
+                box-shadow: none;
+                border-color: $manthey-input-gray;
+                color: $text-dark;
+            }
+        }
+    }
+}
+
+
+// ===== PRAWA KOLUMNA (Formularz) =====
+
+.details-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // Dwie kolumny inputów
+    gap: 20px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr; // Jedna kolumna na mobile
+    }
+
+    .form-group {
+
+        // Klasa pomocnicza, żeby textarea zajmowało całą szerokość
+        &.full-width {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+
+// --- Przycisk Potwierdzenia (Na dole) ---
+.confirm-btn {
+    width: 100%;
+    padding: 18px 40px;
+    background: linear-gradient(135deg, $manthey-red 0%, darken($manthey-red, 8%) 100%);
+    color: $text-white;
+    border: none;
+    border-radius: $border-radius-input;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba($manthey-red, 0.35);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    // Ikona strzałki
+    &::after {
+        content: '→';
+        font-size: 1.3rem;
+        transition: transform 0.3s ease;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transition: left 0.6s ease;
+    }
+
+    &:hover {
+        background: linear-gradient(135deg, lighten($manthey-red, 5%) 0%, $manthey-red 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba($manthey-red, 0.45);
+
+        &::after {
+            transform: translateX(6px);
+        }
+    }
+
+    &:hover::before {
+        left: 100%;
+    }
+
+    &:active {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba($manthey-red, 0.4);
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow:
+            0 8px 25px rgba($manthey-red, 0.35),
+            0 0 0 4px rgba($manthey-red, 0.2);
+    }
+}
+
+// --- Komunikat o konieczności zalogowania ---
+.login-required-message {
+    width: 100%;
+    margin-bottom: 1rem;
+    animation: slideDown 0.3s ease-out;
+
+    .login-message-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border: 1px solid #28a745;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+        svg {
+            flex-shrink: 0;
+            color: #155724;
+        }
+
+        span {
+            flex: 1;
+            font-weight: 500;
+            color: #155724;
+        }
+
+        .close-message-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #155724;
+            cursor: pointer;
+            padding: 0 5px;
+            line-height: 1;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

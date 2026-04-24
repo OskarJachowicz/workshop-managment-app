@@ -1,0 +1,211 @@
+@import 'sass_components/variables';
+@import 'sass_components/footer.scss';
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: black;
+    background-color: #f3f2f2;
+}
+
+.container {
+    width: 100%;
+    margin: 40px 15px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+    .return-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: -20px;
+            margin-top: -20px;
+            transition: transform 0.2s ease;
+
+            &:hover {
+                transform: scale(1.03);
+            }
+        }
+    }
+
+    .password-wrapper {
+        position: relative; // Ważne: to jest punkt odniesienia dla przycisku
+        width: 100%;
+        margin-bottom: 0; // Input ma margin, ale tutaj resetujemy wrapper, żeby nie robić dziury
+
+        input {
+            width: 100%;
+            // Dodajemy miejsce z prawej strony, żeby tekst nie wchodził pod ikonę
+            padding-right: 45px;
+        }
+
+        .toggle-password-btn {
+            // Pozycjonowanie wewnątrz inputa
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%; // Przycisk ma wysokość inputa
+            width: 40px; // Szerokość pola klikalnego
+
+            // Wyśrodkowanie ikony wewnątrz przycisku
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            // --- RESETOWANIE TWOICH DOMYŚLNYCH STYLI DLA BUTTON ---
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin: 0;
+            padding: 0;
+            transform: none; // Reset animacji przesunięcia
+            cursor: pointer;
+
+            // Usunięcie gradientu (pseudo-elementu), który masz w głównym stylu button
+            &::before {
+                display: none;
+            }
+
+            // Efekt hover tylko na samą ikonę (np. przyciemnienie)
+            &:hover {
+                background: transparent; // Nadal przezroczyste tło
+                transform: none; // Brak przesuwania całego przycisku
+                box-shadow: none;
+
+                svg {
+                    stroke: #000; // Ikona robi się czarna po najechaniu
+                }
+            }
+
+            // Stylizacja SVG
+            svg {
+                stroke: #777; // Domyślny szary kolor ikony
+                transition: stroke 0.3s ease;
+                pointer-events: none; // Kliknięcie w ikonę przechodzi na button
+            }
+        }
+    }
+}
+
+h2 {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #eee;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 0px;
+    transition: border-color 0.3s ease;
+
+    &.error {
+        border-color: #ff0000;
+        background: #ffe6e6;
+    }
+}
+
+.error-message {
+    color: #ff0000;
+    font-size: 14px;
+    margin-bottom: 10px;
+    margin-top: 0px;
+    height: 20px;
+    line-height: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &.show {
+        opacity: 1;
+    }
+}
+
+button {
+    width: 100%;
+    padding: 8px 12px;
+    background: #ff0000;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transition: left 0.6s ease;
+    }
+
+    &:hover {
+        background: linear-gradient(90deg, #ff0000, #ff1515, #ff0000);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+    }
+
+    &:hover::before {
+        left: 100%;
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+p {
+    font-size: 14.5px;
+    text-align: center;
+    margin-bottom: 10px;
+
+    a {
+        color: #ff0000;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

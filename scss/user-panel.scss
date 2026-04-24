@@ -1,0 +1,507 @@
+@import 'sass_components/variables';
+@import 'sass_components/sidebar.scss';
+@import 'sass_components/top-bar.scss';
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: $bg-light;
+    color: $text-main;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+
+    &.sidebar-open {
+        overflow: hidden;
+    }
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-container {
+    padding: 30px 40px;
+}
+
+// Nagłówek strony
+.page-header {
+    margin-bottom: 30px;
+
+    h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: $primary-dark;
+        margin-bottom: 5px;
+    }
+
+    p {
+        color: $text-muted;
+        font-size: 0.95rem;
+    }
+}
+
+// Alerty
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: $radius-btn;
+    margin-bottom: 25px;
+    font-weight: 500;
+
+    i {
+        font-size: 22px;
+    }
+
+    &.alert-success {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #a5d6a7;
+    }
+
+    &.alert-error {
+        background-color: #ffebee;
+        color: #c62828;
+        border: 1px solid #ef9a9a;
+    }
+}
+
+// Karta
+.card {
+    background-color: $white;
+    border-radius: $radius-card;
+    box-shadow: $shadow-soft;
+    margin-bottom: 25px;
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 25px;
+        border-bottom: 1px solid $border-color;
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, $primary-red, lighten($primary-red, 10%));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            i {
+                font-size: 22px;
+                color: $white;
+            }
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: $primary-dark;
+        }
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .card-footer {
+        padding: 15px 25px;
+        border-top: 1px solid $border-color;
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+
+// Formularz
+.settings-form {
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: $text-main;
+            margin-bottom: 8px;
+        }
+
+        input {
+            padding: 12px 16px;
+            border: 2px solid $border-color;
+            border-radius: $radius-btn;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: $text-main;
+            transition: all 0.2s ease;
+            background-color: $white;
+
+            &:focus {
+                outline: none;
+                border-color: $primary-red;
+                box-shadow: 0 0 0 3px rgba($primary-red, 0.1);
+            }
+
+            &::placeholder {
+                color: lighten($text-muted, 15%);
+            }
+        }
+    }
+}
+
+// Przyciski
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, $primary-red, darken($primary-red, 8%));
+    color: $white;
+    border: none;
+    border-radius: $radius-btn;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    i {
+        font-size: 18px;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba($primary-red, 0.35);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background-color: rgba($primary-red, 0.1);
+    color: $primary-red;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    i {
+        font-size: 18px;
+    }
+
+    &:hover {
+        background-color: $primary-red;
+        color: $white;
+    }
+}
+
+// Tabela
+.table-responsive {
+    overflow-x: auto;
+}
+
+.bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+        text-align: left;
+        color: $text-muted;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 15px 10px;
+        border-bottom: 2px solid $border-color;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        padding: 15px 10px;
+        border-bottom: 1px solid lighten($border-color, 5%);
+        font-size: 0.95rem;
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: rgba($primary-red, 0.02);
+        }
+    }
+}
+
+// Statusy
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    &.pending {
+        background-color: #fff7ed;
+        color: #c2410c;
+    }
+
+    &.confirmed {
+        background-color: #ecfdf5;
+        color: #047857;
+    }
+
+    &.completed {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    &.canceled {
+        background-color: #fef2f2;
+        color: #b91c1c;
+    }
+}
+
+// Pusty stan
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+
+    i {
+        font-size: 60px;
+        color: $text-muted;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: $text-muted;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+}
+
+// Modal
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.modal {
+    background-color: $white;
+    border-radius: $radius-card;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+
+    .active & {
+        transform: translateY(0);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-bottom: 1px solid $border-color;
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: $primary-dark;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            background-color: $bg-light;
+            color: $text-muted;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+
+            i {
+                font-size: 20px;
+            }
+
+            &:hover {
+                background-color: $primary-red;
+                color: $white;
+            }
+        }
+    }
+
+    .modal-body {
+        padding: 25px;
+    }
+}
+
+// Szczegóły wizyty
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid lighten($border-color, 5%);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: $text-muted;
+        font-size: 0.9rem;
+    }
+
+    .detail-value {
+        font-weight: 500;
+        color: $text-main;
+    }
+}
+
+// Responsywność
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+    }
+
+    .content-container {
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        margin-bottom: 20px;
+
+        h1 {
+            font-size: 1.5rem;
+        }
+    }
+
+    .settings-form .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        .card-header {
+            padding: 15px 20px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+        }
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .bookings-table {
+        min-width: auto;
+
+        th,
+        td {
+            padding: 10px 8px;
+            font-size: 0.85rem;
+        }
+
+        // Ukryj kolumny Godzina i Pojazd na mobile
+        th:nth-child(2),
+        td:nth-child(2),
+        th:nth-child(3),
+        td:nth-child(3) {
+            display: none;
+        }
+    }
+
+    .modal {
+        width: 95%;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-container {
+        padding: 15px 10px;
+    }
+
+    .page-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}

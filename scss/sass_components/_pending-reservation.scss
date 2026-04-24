@@ -1,0 +1,272 @@
+// Pending Reservation Styles - Koszyk rezerwacji
+.pending-reservation-container {
+    position: relative;
+    display: none;
+
+    &.has-pending {
+        display: flex;
+        align-items: center;
+    }
+
+    .pending-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        cursor: pointer;
+        color: $manthey-red;
+        transition: color 0.3s ease;
+
+        svg {
+            width: 46px;
+            height: 46px;
+        }
+
+        &:hover {
+            color: darken($manthey-red, 10%);
+        }
+    }
+
+    .pending-dropdown {
+        position: absolute;
+        top: calc(100% + 15px);
+        right: 0;
+        width: 320px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 0;
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 15px;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            transform: rotate(45deg);
+            box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.05);
+        }
+    }
+
+    &:hover .pending-dropdown,
+    .pending-dropdown:hover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .pending-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        background-color: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+
+        h4 {
+            margin: 0;
+            font-family: "Outfit", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .pending-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            color: #999;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background-color: #e74c3c;
+                color: white;
+            }
+        }
+    }
+
+    .pending-details {
+        padding: 15px 20px;
+
+        .pending-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: "Outfit", sans-serif;
+            font-size: 13px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            .label {
+                color: #666;
+                font-weight: 500;
+            }
+
+            .value {
+                color: #333;
+                font-weight: 600;
+                text-align: right;
+            }
+        }
+    }
+
+    .pending-timer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background-color: #fff3cd;
+        color: #856404;
+        font-family: "Outfit", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+    .pending-actions {
+        padding: 15px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .pending-btn {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-family: "Outfit", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+
+            &.confirm,
+            &.login {
+                background: linear-gradient(135deg, #27ae60 0%, darken(#27ae60, 8%) 100%);
+                color: white;
+                box-shadow: 0 6px 20px rgba(#27ae60, 0.35);
+                position: relative;
+                overflow: hidden;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg,
+                            rgba(255, 255, 255, 0) 0%,
+                            rgba(255, 255, 255, 0.3) 50%,
+                            rgba(255, 255, 255, 0) 100%);
+                    transition: left 0.6s ease;
+                }
+
+                &:hover {
+                    background: linear-gradient(135deg, lighten(#27ae60, 5%) 0%, #27ae60 100%);
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 25px rgba(#27ae60, 0.45);
+                }
+
+                &:hover::before {
+                    left: 100%;
+                }
+
+                &:active {
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 15px rgba(#27ae60, 0.4);
+                }
+
+                &:disabled {
+                    background: #95a5a6;
+                    cursor: not-allowed;
+                    box-shadow: none;
+                    transform: none;
+
+                    &::before {
+                        display: none;
+                    }
+                }
+            }
+
+            &.cancel {
+                background-color: transparent;
+                color: #e74c3c;
+                border: 1px solid #e74c3c;
+
+                &:hover {
+                    background-color: #e74c3c;
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+// Responsywność
+@media (max-width: 768px) {
+    .pending-reservation-container {
+        .pending-dropdown {
+            position: fixed;
+            top: auto;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            border-radius: 20px 20px 0 0;
+            transform: translateY(100%);
+
+            &::before {
+                display: none;
+            }
+        }
+
+        &:hover .pending-dropdown,
+        .pending-dropdown:hover {
+            transform: translateY(0);
+        }
+
+        .pending-header {
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+
+            h4 {
+                font-size: 16px;
+            }
+        }
+
+        .pending-details {
+            padding: 20px;
+
+            .pending-detail-row {
+                font-size: 14px;
+            }
+        }
+
+        .pending-actions {
+            padding: 20px;
+            padding-bottom: 30px;
+        }
+    }
+}

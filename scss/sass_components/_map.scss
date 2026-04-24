@@ -1,0 +1,106 @@
+section.map-section {
+    font-family: "Outfit";
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5em;
+    padding: 40px 20px 100px;
+
+    .box {
+        max-width: 600px;
+
+        h1 {
+            font-size: 3em;
+        }
+
+        p {
+            font-size: 2em;
+        }
+    }
+
+    iframe {
+        border-radius: 2em;
+        border: none;
+        width: 500px;
+        height: 500px;
+        opacity: 0.9;
+        transition: 0.3s ease-in-out;
+
+        &:hover {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+    }
+
+    // Responsywność na tablety
+    @media (max-width: 1024px) {
+        gap: 3em;
+        padding: 30px 20px 40px;
+
+        .box {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            p {
+                font-size: 1.6em;
+            }
+        }
+
+        iframe {
+            width: 400px;
+            height: 400px;
+        }
+    }
+
+    // Responsywność na mobile
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 2em;
+        padding: 25px 15px 35px;
+
+        .box {
+            text-align: center;
+
+            h1 {
+                font-size: 2em;
+            }
+
+            p {
+                font-size: 1.3em;
+            }
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            border-radius: 1.5em;
+
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        gap: 1.5em;
+        padding: 20px 10px 30px;
+
+        .box {
+            h1 {
+                font-size: 1.6em;
+            }
+
+            p {
+                font-size: 1.1em;
+            }
+        }
+
+        iframe {
+            height: 280px;
+            border-radius: 1em;
+        }
+    }
+}
