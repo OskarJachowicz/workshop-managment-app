@@ -1,68 +1,80 @@
+<div align="center">
+
 # Workshop Management System
 
-A web application (PHP + MySQL + JavaScript) for managing an automotive workshop.
-The project includes:
+**A web application for managing an automotive workshop — from customer bookings to day-to-day administration.**
 
-- workshop landing page,
-- user registration and login,
-- online appointment booking system,
-- customer panel,
-- administrator panel (booking, user, and settings management),
-- contact form powered by PHPMailer.
+![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![SCSS](https://img.shields.io/badge/SCSS-stylesheets-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+![PHPMailer](https://img.shields.io/badge/PHPMailer-email-2C3E50?style=for-the-badge&logo=maildotru&logoColor=white)
 
-## Key Features
+</div>
 
-- Online booking with date and time selection based on available slots.
-- CSRF token protection for forms.
-- Role separation: `user` and `admin`.
-- Admin dashboard with booking summaries and statistics.
-- Appointment status updates (`pending`, `confirmed`, `completed`, `canceled`).
-- User account management in the admin panel.
-- Configurable workshop settings (hours, slot duration, contact details).
+---
 
-## Technologies
+## Overview
 
-- PHP
-- MySQL
-- JavaScript
-- SCSS/CSS
-- Composer + PHPMailer (email handling)
+Workshop Management System is a PHP application for automotive workshops. Customers can create accounts and book appointments online, while staff can manage bookings, users, and workshop settings through an administration panel.
+
+## Features
+
+| Customer experience | Workshop administration |
+| --- | --- |
+| Online appointment booking with available date and time slots | Dashboard with booking summaries and statistics |
+| Customer account and personal panel | Booking and user management |
+| Contact form with email delivery | Configurable opening hours, slot duration, and contact details |
+| Appointment status updates | Separate `user` and `admin` roles |
+
+## Tech Stack
+
+- **Backend:** PHP
+- **Database:** MySQL
+- **Frontend:** JavaScript, SCSS, and CSS
+- **Email:** PHPMailer, managed with Composer
+- **Local development:** XAMPP (or another PHP and MySQL environment)
 
 ## Requirements
 
-- PHP 8.0+
-- MySQL 5.7+
+- PHP 8.0 or later
+- MySQL 5.7 or later
 - Composer
-- Local server environment (e.g. XAMPP on Windows)
+- A local server environment, such as XAMPP on Windows
 
-## Quick Start (XAMPP)
+## Getting Started
 
-1. Clone or copy the project into the `htdocs` directory.
-2. Start in XAMPP:
-   - Apache
-   - MySQL
-3. Install PHP dependencies:
+### 1. Set up the project
+
+Copy or clone the project into your server's document root (for XAMPP, this is usually `htdocs`), then start **Apache** and **MySQL**.
+
+Install the PHP dependencies from the project directory:
 
 ```bash
 composer install
 ```
 
-4. Create a database named:
+### 2. Create and configure the database
+
+Create a database named:
 
 ```text
 system_zarzadzania_warsztatem
 ```
 
-5. Configure the database connection in `db/database.php`.
-6. Import the tables (example SQL below).
-7. Open the application in your browser:
+Configure the database connection in `db/database.php`, then create the required tables using the minimal schema below.
+
+### 3. Open the application
+
+For a project folder named `system_zarzadzania_warsztatem`, visit:
 
 ```text
 http://localhost/system_zarzadzania_warsztatem/
 ```
-### Minimal SQL Schema
 
-Below is the minimal schema required to run the application:
+## Minimal Database Schema
+
+The following schema provides the tables and default settings needed by the application:
 
 ```sql
 CREATE TABLE users (
@@ -102,46 +114,46 @@ INSERT INTO shop_settings (setting_key, setting_value) VALUES
 ('slot_duration_minutes', '60');
 ```
 
-### Example Admin Account
+## Creating an Admin Account
 
-The easiest way is to create an account via the registration form, then set its role to `admin` in the database:
+Register through the application, then grant the account administrator access in the database:
 
 ```sql
 UPDATE users SET role = 'admin' WHERE email = 'your_email@domain.com';
 ```
 
-## Email Configuration (PHPMailer)
+## Email Configuration
 
-The contact form backend is in `db/contact_bckend.php`.
+The contact form backend is `db/contact_bckend.php`. Configure valid SMTP settings before using email delivery:
 
-Before use, configure valid SMTP credentials:
-
-- `Host`
-- `Username`
-- `Password`
-- recipient address (`addAddress`)
+- SMTP host (`Host`)
+- SMTP username (`Username`)
+- SMTP password (`Password`)
+- Recipient address (`addAddress`)
 
 ## Project Structure
 
-- `index.php` - landing page
-- `reservation.php` - appointment booking form
-- `user-panel.php` - customer panel
-- `admin-panel.php` - administrator dashboard
-- `admin-bookings.php` - booking list and management
-- `admin-users.php` - user list and editing
-- `admin-settings.php` - workshop settings
-- `api/` - AJAX endpoints
-- `db/` - DB connection and contact backend
-- `components/` - shared UI components
-- `js/` - frontend logic
-- `scss/` and `css/` - styles
+| Path | Purpose |
+| --- | --- |
+| `index.php` | Workshop landing page |
+| `reservation.php` | Appointment booking form |
+| `user-panel.php` | Customer panel |
+| `admin-panel.php` | Administrator dashboard |
+| `admin-bookings.php` | Booking management |
+| `admin-users.php` | User management |
+| `admin-settings.php` | Workshop settings |
+| `api/` | AJAX endpoints |
+| `db/` | Database connection and contact form backend |
+| `components/` | Shared UI components |
+| `js/` | Frontend behavior |
+| `scss/` and `css/` | Stylesheets |
 
 ## Security
 
 - CSRF tokens are validated on the server side.
-- Passwords are hashed with `password_hash()` and verified with `password_verify()`.
-- Some endpoints require authentication and admin role.
+- Passwords are stored using `password_hash()` and checked with `password_verify()`.
+- Some endpoints require authentication and the administrator role.
 
 ## License
 
-The project includes a `LICENSE` file in the root directory.
+See the [`LICENSE`](LICENSE) file in the project root.
